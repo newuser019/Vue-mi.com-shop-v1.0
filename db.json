@@ -1,0 +1,881 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "123456",
+      "nickname": "超级管理员",
+      "avatar": "https://picsum.photos/100/100?random=1",
+      "role": "admin",
+      "createTime": "2026-01-01 10:00:00",
+      "cart": [
+        {
+          "id": 1787057613274,
+          "product": {
+            "id": "2",
+            "name": "华为 Mate 60 Pro",
+            "versions": [
+              {
+                "name": "8GB+256GB",
+                "price": 6999,
+                "originalPrice": 7499
+              },
+              {
+                "name": "8GB+512GB",
+                "price": 7699,
+                "originalPrice": 8199
+              }
+            ],
+            "image": "/images/商品图片2.jpg",
+            "category": "手机数码",
+            "description": "麒麟9000S芯片，卫星通话功能",
+            "stock": 50,
+            "sales": 5200,
+            "status": 1,
+            "createTime": "2024-01-20",
+            "price": 6999,
+            "originalPrice": 7499
+          },
+          "spec": "8GB+256GB 黑色",
+          "num": 1,
+          "checked": true
+        },
+        {
+          "id": 1787057914958,
+          "product": {
+            "id": "1",
+            "name": "苹果 iPhone 15 Pro",
+            "versions": [
+              {
+                "name": "8GB+256GB",
+                "price": 7999,
+                "originalPrice": 8499
+              },
+              {
+                "name": "8GB+512GB",
+                "price": 8699,
+                "originalPrice": 9199
+              }
+            ],
+            "image": "/images/商品图片1.jpg",
+            "category": "手机数码",
+            "description": "A17 Pro芯片，钛金属边框，全新设计",
+            "stock": 100,
+            "sales": 2580,
+            "status": 1,
+            "createTime": "2024-01-15",
+            "price": 7999,
+            "originalPrice": 8499
+          },
+          "spec": "8GB+256GB 黑色",
+          "num": 1,
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "username": "user1",
+      "password": "123456",
+      "nickname": "普通用户张三",
+      "avatar": "https://picsum.photos/100/100?random=2",
+      "role": "user",
+      "createTime": "2026-02-15 14:30:00",
+      "cart": []
+    },
+    {
+      "id": "3",
+      "username": "test",
+      "password": "654321",
+      "nickname": "测试账号",
+      "avatar": "https://picsum.photos/100/100?random=3",
+      "role": "user",
+      "createTime": "2026-03-20 09:15:00",
+      "cart": []
+    },
+    {
+      "username": "xiaoli",
+      "password": "123456",
+      "nickname": "小李",
+      "id": "Jx1evyfLq_E",
+      "cart": []
+    },
+    {
+      "username": "xiaowang",
+      "password": "654321",
+      "nickname": "小王",
+      "id": "KlwXDxN57kg",
+      "cart": []
+    },
+    {
+      "username": "xiaozhang",
+      "password": "123456789",
+      "nickname": "小张",
+      "id": "EVepO6B1H6g",
+      "cart": []
+    },
+    {
+      "username": "xiaobai",
+      "password": "123456",
+      "nickname": "小白",
+      "id": "x7SQxJeIc-M",
+      "cart": []
+    },
+    {
+      "username": "xiaobai",
+      "password": "654321",
+      "nickname": "小白白",
+      "id": "ewEoxhGfpqA",
+      "cart": []
+    },
+    {
+      "username": "123",
+      "password": "123456",
+      "nickname": "123",
+      "createTime": "2026-06-24T14:28:07.119Z",
+      "id": "HDaKeCvwuE8",
+      "cart": []
+    },
+    {
+      "username": "123456",
+      "password": "123456",
+      "nickname": "123456",
+      "createTime": "2026-06-25T07:09:51.317Z",
+      "id": "lS2m8kKgg88",
+      "cart": []
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "苹果 iPhone 15 Pro",
+      "versions": [
+        {
+          "name": "8GB+256GB",
+          "price": 7999,
+          "originalPrice": 8499
+        },
+        {
+          "name": "8GB+512GB",
+          "price": 8699,
+          "originalPrice": 9199
+        }
+      ],
+      "image": "/images/商品图片1.jpg",
+      "category": "手机数码",
+      "description": "A17 Pro芯片，钛金属边框，全新设计",
+      "stock": 100,
+      "sales": 2580,
+      "status": 1,
+      "createTime": "2024-01-15"
+    },
+    {
+      "id": "2",
+      "name": "华为 Mate 60 Pro",
+      "versions": [
+        {
+          "name": "8GB+256GB",
+          "price": 6999,
+          "originalPrice": 7499
+        },
+        {
+          "name": "8GB+512GB",
+          "price": 7699,
+          "originalPrice": 8199
+        }
+      ],
+      "image": "/images/商品图片2.jpg",
+      "category": "手机数码",
+      "description": "麒麟9000S芯片，卫星通话功能",
+      "stock": 50,
+      "sales": 5200,
+      "status": 1,
+      "createTime": "2024-01-20"
+    },
+    {
+      "id": "3",
+      "name": "小米 14 Ultra",
+      "versions": [
+        {
+          "name": "8GB+256GB",
+          "price": 5999,
+          "originalPrice": 6499
+        },
+        {
+          "name": "8GB+512GB",
+          "price": 6699,
+          "originalPrice": 7199
+        }
+      ],
+      "image": "/images/商品图片3.jpg",
+      "category": "手机数码",
+      "description": "徕卡专业影像，骁龙8 Gen3处理器",
+      "stock": 80,
+      "sales": 3650,
+      "status": 1,
+      "createTime": "2024-02-01"
+    },
+    {
+      "id": "4",
+      "name": "OPPO Find X7 Ultra",
+      "versions": [
+        {
+          "name": "8GB+256GB",
+          "price": 5499,
+          "originalPrice": 5999
+        },
+        {
+          "name": "8GB+512GB",
+          "price": 6199,
+          "originalPrice": 6699
+        }
+      ],
+      "image": "/images/商品图片1.jpg",
+      "category": "手机数码",
+      "description": "双潜望长焦，哈苏人像调校",
+      "stock": 65,
+      "sales": 2100,
+      "status": 1,
+      "createTime": "2024-02-08"
+    },
+    {
+      "id": "5",
+      "name": "vivo X100 Pro",
+      "versions": [
+        {
+          "name": "8GB+256GB",
+          "price": 4999,
+          "originalPrice": 5499
+        },
+        {
+          "name": "8GB+512GB",
+          "price": 5699,
+          "originalPrice": 6199
+        }
+      ],
+      "image": "/images/商品图片2.jpg",
+      "category": "手机数码",
+      "description": "蔡司四摄，蓝心大模型AI手机",
+      "stock": 72,
+      "sales": 1860,
+      "status": 1,
+      "createTime": "2024-02-12"
+    },
+    {
+      "id": "6",
+      "name": "三星 Galaxy S24 Ultra",
+      "versions": [
+        {
+          "name": "8GB+256GB",
+          "price": 7699,
+          "originalPrice": 8199
+        },
+        {
+          "name": "8GB+512GB",
+          "price": 8399,
+          "originalPrice": 8899
+        }
+      ],
+      "image": "/images/商品图片3.jpg",
+      "category": "手机数码",
+      "description": "骁龙8 Gen3，S Pen内置触控笔",
+      "stock": 38,
+      "sales": 960,
+      "status": 1,
+      "createTime": "2024-02-18"
+    },
+    {
+      "id": "7",
+      "name": "荣耀 Magic6 Pro",
+      "versions": [
+        {
+          "name": "8GB+256GB",
+          "price": 6999,
+          "originalPrice": 7499
+        },
+        {
+          "name": "8GB+512GB",
+          "price": 7699,
+          "originalPrice": 8199
+        }
+      ],
+      "image": "/images/商品图片1.jpg",
+      "category": "手机数码",
+      "description": "鹰眼抓拍，青海湖电池长续航",
+      "stock": 90,
+      "sales": 2430,
+      "status": 1,
+      "createTime": "2024-03-02"
+    },
+    {
+      "id": "8",
+      "name": "红米 K70 Ultra",
+      "versions": [
+        {
+          "name": "8GB+256GB",
+          "price": 2999,
+          "originalPrice": 3499
+        },
+        {
+          "name": "8GB+512GB",
+          "price": 3599,
+          "originalPrice": 4099
+        }
+      ],
+      "image": "/images/商品图片2.jpg",
+      "category": "手机数码",
+      "description": "天玑9300旗舰芯，2K直屏护眼",
+      "stock": 150,
+      "sales": 6800,
+      "status": 1,
+      "createTime": "2024-03-06"
+    },
+    {
+      "id": "9",
+      "name": "MacBook Pro 14英寸",
+      "price": 14999,
+      "originalPrice": 16999,
+      "image": "/images/商品图片1.jpg",
+      "category": "电脑办公",
+      "description": "M3 Pro芯片，18GB统一内存",
+      "stock": 30,
+      "sales": 890,
+      "status": 1,
+      "createTime": "2024-02-10"
+    },
+    {
+      "id": "10",
+      "name": "iPad Pro 12.9英寸",
+      "price": 8999,
+      "originalPrice": 9999,
+      "image": "/images/商品图片2.jpg",
+      "category": "电脑办公",
+      "description": "M2芯片，Liquid Retina XDR显示屏",
+      "stock": 60,
+      "sales": 1560,
+      "status": 1,
+      "createTime": "2024-02-15"
+    },
+    {
+      "id": "11",
+      "name": "联想 ThinkPad X1 Carbon",
+      "price": 11299,
+      "originalPrice": 12499,
+      "image": "/images/商品图片3.jpg",
+      "category": "电脑办公",
+      "description": "14英寸轻薄商务本，人脸识别",
+      "stock": 22,
+      "sales": 630,
+      "status": 1,
+      "createTime": "2024-02-22"
+    },
+    {
+      "id": "12",
+      "name": "华为 MateBook X Pro",
+      "price": 9499,
+      "originalPrice": 10299,
+      "image": "/images/商品图片1.jpg",
+      "category": "电脑办公",
+      "description": "3.1K触控全面屏，多设备互联",
+      "stock": 41,
+      "sales": 1240,
+      "status": 1,
+      "createTime": "2024-02-26"
+    },
+    {
+      "id": "13",
+      "name": "小米平板6 Max 14英寸",
+      "price": 3299,
+      "originalPrice": 3699,
+      "image": "/images/商品图片2.jpg",
+      "category": "电脑办公",
+      "description": "大屏办公平板，搭配小米灵感触控笔",
+      "stock": 88,
+      "sales": 2750,
+      "status": 1,
+      "createTime": "2024-03-04"
+    },
+    {
+      "id": "14",
+      "name": "戴尔 XPS 13",
+      "price": 8699,
+      "originalPrice": 9499,
+      "image": "/images/商品图片3.jpg",
+      "category": "电脑办公",
+      "description": "超窄边框轻薄本，英特尔Ultra处理器",
+      "stock": 26,
+      "sales": 510,
+      "status": 1,
+      "createTime": "2024-03-08"
+    },
+    {
+      "id": "15",
+      "name": "微软 Surface Pro 9",
+      "price": 7999,
+      "originalPrice": 8799,
+      "image": "/images/商品图片1.jpg",
+      "category": "电脑办公",
+      "description": "二合一平板笔记本，可拆卸键盘",
+      "stock": 33,
+      "sales": 780,
+      "status": 1,
+      "createTime": "2024-03-12"
+    },
+    {
+      "id": "16",
+      "name": "华硕无畏Pro16",
+      "price": 5499,
+      "originalPrice": 5999,
+      "image": "/images/商品图片2.jpg",
+      "category": "电脑办公",
+      "description": "2.5K高刷大屏，RTX4060独显",
+      "stock": 47,
+      "sales": 1320,
+      "status": 1,
+      "createTime": "2024-03-16"
+    },
+    {
+      "id": "17",
+      "name": "AirPods Pro 2代",
+      "price": 1799,
+      "originalPrice": 1999,
+      "image": "/images/商品图片3.jpg",
+      "category": "数码配件",
+      "description": "主动降噪，自适应通透模式",
+      "stock": 200,
+      "sales": 8900,
+      "status": 1,
+      "createTime": "2024-03-01"
+    },
+    {
+      "id": "18",
+      "name": "索尼 WH-1000XM5 耳机",
+      "price": 2499,
+      "originalPrice": 2999,
+      "image": "/images/商品图片1.jpg",
+      "category": "数码配件",
+      "description": "业界顶级降噪，30小时续航",
+      "stock": 45,
+      "sales": 2100,
+      "status": 1,
+      "createTime": "2024-03-05"
+    },
+    {
+      "id": "19",
+      "name": "小米 Buds 4 Pro",
+      "price": 699,
+      "originalPrice": 899,
+      "image": "/images/商品图片2.jpg",
+      "category": "数码配件",
+      "description": "空间音频，独立骨声纹通话",
+      "stock": 320,
+      "sales": 7600,
+      "status": 1,
+      "createTime": "2024-03-09"
+    },
+    {
+      "id": "20",
+      "name": "Anker 65W氮化镓快充头",
+      "price": 199,
+      "originalPrice": 249,
+      "image": "/images/商品图片3.jpg",
+      "category": "数码配件",
+      "description": "三口快充，兼容手机笔记本",
+      "stock": 500,
+      "sales": 12400,
+      "status": 1,
+      "createTime": "2024-03-11"
+    },
+    {
+      "id": "21",
+      "name": "闪迪 2TB 移动固态硬盘",
+      "price": 899,
+      "originalPrice": 1099,
+      "image": "/images/商品图片1.jpg",
+      "category": "数码配件",
+      "description": "高速读写，防水防震便携存储",
+      "stock": 130,
+      "sales": 3670,
+      "status": 1,
+      "createTime": "2024-03-14"
+    },
+    {
+      "id": "22",
+      "name": "罗技 GPW 游戏鼠标",
+      "price": 799,
+      "originalPrice": 899,
+      "image": "/images/商品图片2.jpg",
+      "category": "数码配件",
+      "description": "轻量化无线游戏鼠标，持久续航",
+      "stock": 95,
+      "sales": 4120,
+      "status": 1,
+      "createTime": "2024-03-17"
+    },
+    {
+      "id": "23",
+      "name": "倍思 磁吸无线充电宝",
+      "price": 269,
+      "originalPrice": 329,
+      "image": "/images/商品图片3.jpg",
+      "category": "数码配件",
+      "description": "MagSafe磁吸，20000毫安大容量",
+      "stock": 420,
+      "sales": 9350,
+      "status": 1,
+      "createTime": "2024-03-21"
+    },
+    {
+      "id": "24",
+      "name": "三星 T7 移动硬盘",
+      "price": 549,
+      "originalPrice": 649,
+      "image": "/images/商品图片1.jpg",
+      "category": "数码配件",
+      "description": "金属便携固态，1050MB/s高速传输",
+      "stock": 160,
+      "sales": 2890,
+      "status": 1,
+      "createTime": "2024-03-24"
+    },
+    {
+      "id": "25",
+      "name": "戴森 V15 吸尘器",
+      "price": 4990,
+      "originalPrice": 5490,
+      "image": "/images/商品图片2.jpg",
+      "category": "家用电器",
+      "description": "激光探测灰尘，智能感应吸力",
+      "stock": 25,
+      "sales": 780,
+      "status": 1,
+      "createTime": "2024-03-10"
+    },
+    {
+      "id": "26",
+      "name": "戴森 Supersonic 吹风机",
+      "price": 2990,
+      "originalPrice": 3190,
+      "image": "/images/商品图片1.jpg",
+      "category": "家用电器",
+      "description": "智能温控，快速干发不伤发",
+      "stock": 0,
+      "sales": 4500,
+      "status": 0,
+      "createTime": "2024-03-20"
+    },
+    {
+      "id": "27",
+      "name": "小米 1.5匹一级能效空调",
+      "price": 2499,
+      "originalPrice": 2899,
+      "image": "/images/商品图片3.jpg",
+      "category": "家用电器",
+      "description": "变频冷暖，智能自清洁低噪运行",
+      "stock": 120,
+      "sales": 5680,
+      "status": 1,
+      "createTime": "2024-03-25"
+    },
+    {
+      "id": "28",
+      "name": "美的 滚筒洗衣机10kg",
+      "price": 3299,
+      "originalPrice": 3699,
+      "image": "/images/商品图片1.jpg",
+      "category": "家用电器",
+      "description": "高温除菌洗，全自动智能投放洗衣液",
+      "stock": 68,
+      "sales": 3210,
+      "status": 1,
+      "createTime": "2024-03-28"
+    },
+    {
+      "id": "29",
+      "name": "西门子 嵌入式洗碗机13套",
+      "price": 4699,
+      "originalPrice": 5299,
+      "image": "/images/商品图片2.jpg",
+      "category": "家用电器",
+      "description": "高温高压喷淋，自动烘干除菌",
+      "stock": 32,
+      "sales": 1460,
+      "status": 1,
+      "createTime": "2024-04-02"
+    },
+    {
+      "id": "30",
+      "name": "科沃斯 T20 Pro扫地机器人",
+      "price": 3899,
+      "originalPrice": 4399,
+      "image": "/images/商品图片3.jpg",
+      "category": "家用电器",
+      "description": "自动洗拖布热水清洗，智能避障",
+      "stock": 44,
+      "sales": 2730,
+      "status": 1,
+      "createTime": "2024-04-05"
+    },
+    {
+      "id": "31",
+      "name": "九阳 破壁机静音款",
+      "price": 699,
+      "originalPrice": 899,
+      "image": "/images/商品图片1.jpg",
+      "category": "家用电器",
+      "description": "细腻无渣豆浆，冷热双用一键清洗",
+      "stock": 210,
+      "sales": 6890,
+      "status": 1,
+      "createTime": "2024-04-08"
+    },
+    {
+      "id": "32",
+      "name": "海信 65寸Mini LED电视",
+      "price": 4299,
+      "originalPrice": 4899,
+      "image": "/images/商品图片2.jpg",
+      "category": "家用电器",
+      "description": "4K高刷大屏，杜比视界全景声",
+      "stock": 56,
+      "sales": 2150,
+      "status": 1,
+      "createTime": "2024-04-12"
+    },
+    {
+      "id": "33",
+      "name": "Nike Air Jordan 1",
+      "price": 1299,
+      "originalPrice": 1599,
+      "image": "/images/商品图片3.jpg",
+      "category": "服饰鞋包",
+      "description": "经典复古篮球鞋，高帮设计",
+      "stock": 120,
+      "sales": 3400,
+      "status": 1,
+      "createTime": "2024-03-15"
+    },
+    {
+      "id": "34",
+      "name": "阿迪达斯 Ultraboost 跑鞋",
+      "price": 899,
+      "originalPrice": 1099,
+      "image": "/images/商品图片1.jpg",
+      "category": "服饰鞋包",
+      "description": "Boost缓震中底，透气针织鞋面",
+      "stock": 165,
+      "sales": 4260,
+      "status": 1,
+      "createTime": "2024-03-22"
+    },
+    {
+      "id": "35",
+      "name": "北面 户外冲锋衣",
+      "price": 1499,
+      "originalPrice": 1799,
+      "image": "/images/商品图片2.jpg",
+      "category": "服饰鞋包",
+      "description": "防水防风三合一，户外登山通勤两用",
+      "stock": 92,
+      "sales": 2870,
+      "status": 1,
+      "createTime": "2024-03-26"
+    },
+    {
+      "id": "36",
+      "name": "优衣库 纯棉基础T恤五件装",
+      "price": 249,
+      "originalPrice": 299,
+      "image": "/images/商品图片3.jpg",
+      "category": "服饰鞋包",
+      "description": "100%新疆长绒棉，多色百搭基础款",
+      "stock": 380,
+      "sales": 13600,
+      "status": 1,
+      "createTime": "2024-03-30"
+    },
+    {
+      "id": "37",
+      "name": "蔻驰 经典老花托特包",
+      "price": 2699,
+      "originalPrice": 3299,
+      "image": "/images/商品图片1.jpg",
+      "category": "服饰鞋包",
+      "description": "大容量通勤包，经典老花耐磨皮质",
+      "stock": 48,
+      "sales": 1750,
+      "status": 1,
+      "createTime": "2024-04-03"
+    },
+    {
+      "id": "38",
+      "name": "李维斯 经典直筒牛仔裤",
+      "price": 699,
+      "originalPrice": 849,
+      "image": "/images/商品图片2.jpg",
+      "category": "服饰鞋包",
+      "description": "重磅牛仔面料，复古直筒百搭版型",
+      "stock": 136,
+      "sales": 3920,
+      "status": 1,
+      "createTime": "2024-04-06"
+    },
+    {
+      "id": "39",
+      "name": "新百伦 574复古休闲鞋",
+      "price": 759,
+      "originalPrice": 929,
+      "image": "/images/商品图片3.jpg",
+      "category": "服饰鞋包",
+      "description": "元祖灰经典配色，轻便防滑鞋底",
+      "stock": 105,
+      "sales": 4680,
+      "status": 1,
+      "createTime": "2024-04-10"
+    },
+    {
+      "id": "40",
+      "name": "北面 大容量双肩背包",
+      "price": 499,
+      "originalPrice": 599,
+      "image": "/images/商品图片1.jpg",
+      "category": "服饰鞋包",
+      "description": "分层收纳电脑仓，防水耐磨户外书包",
+      "stock": 178,
+      "sales": 5310,
+      "status": 1,
+      "createTime": "2024-04-14"
+    },
+    {
+      "id": "41",
+      "name": "小米手环10 Pro",
+      "price": 299,
+      "originalPrice": 349,
+      "image": "/images/商品图片1.jpg",
+      "category": "智能穿戴",
+      "description": "1.78英寸大屏，血氧心率全天候监测，超长续航",
+      "stock": 520,
+      "sales": 12600,
+      "status": 1,
+      "createTime": "2024-04-01"
+    },
+    {
+      "id": "42",
+      "name": "小米Watch S4智能手表",
+      "price": 899,
+      "originalPrice": 999,
+      "image": "/images/商品图片2.jpg",
+      "category": "智能穿戴",
+      "description": "独立eSIM通话，百种运动模式，健康检测",
+      "stock": 260,
+      "sales": 7300,
+      "status": 1,
+      "createTime": "2024-04-03"
+    },
+    {
+      "id": "43",
+      "name": "华为Watch GT5",
+      "price": 1199,
+      "originalPrice": 1399,
+      "image": "/images/商品图片3.jpg",
+      "category": "智能穿戴",
+      "description": "14天长续航，心电图检测，蓝牙通话",
+      "stock": 180,
+      "sales": 5620,
+      "status": 1,
+      "createTime": "2024-04-06"
+    },
+    {
+      "id": "44",
+      "name": "Apple Watch SE3",
+      "price": 1999,
+      "originalPrice": 2199,
+      "image": "/images/商品图片1.jpg",
+      "category": "智能穿戴",
+      "description": "S9芯片，摔倒检测，睡眠追踪",
+      "stock": 130,
+      "sales": 4100,
+      "status": 1,
+      "createTime": "2024-04-09"
+    },
+    {
+      "id": "45",
+      "name": "OPPO Watch X",
+      "price": 1499,
+      "originalPrice": 1699,
+      "image": "/images/商品图片2.jpg",
+      "category": "智能穿戴",
+      "description": "双曲面玻璃，全智能续航模式，NFC门禁",
+      "stock": 96,
+      "sales": 3280,
+      "status": 1,
+      "createTime": "2024-04-12"
+    },
+    {
+      "id": "46",
+      "name": "vivo Watch4",
+      "price": 1099,
+      "originalPrice": 1249,
+      "image": "/images/商品图片3.jpg",
+      "category": "智能穿戴",
+      "description": "蓝心健康模型，快速充电，户外GPS",
+      "stock": 110,
+      "sales": 2960,
+      "status": 1,
+      "createTime": "2024-04-15"
+    },
+    {
+      "id": "47",
+      "name": "荣耀手环9",
+      "price": 179,
+      "originalPrice": 219,
+      "image": "/images/商品图片1.jpg",
+      "category": "智能穿戴",
+      "description": "轻薄机身防水，睡眠分析，消息提醒",
+      "stock": 680,
+      "sales": 16900,
+      "status": 1,
+      "createTime": "2024-04-18"
+    },
+    {
+      "id": "48",
+      "name": "红米Watch5 Active",
+      "price": 499,
+      "originalPrice": 599,
+      "image": "/images/商品图片2.jpg",
+      "category": "智能穿戴",
+      "description": "户外专用大屏，50米防水，运动心率预警",
+      "stock": 340,
+      "sales": 8150,
+      "status": 1,
+      "createTime": "2024-04-21"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "手机数码"
+    },
+    {
+      "id": "2",
+      "name": "电脑办公"
+    },
+    {
+      "id": "3",
+      "name": "数码配件"
+    },
+    {
+      "id": "4",
+      "name": "家用电器"
+    },
+    {
+      "id": "5",
+      "name": "服饰鞋包"
+    },
+    {
+      "id": "6",
+      "name": "智能穿戴"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
