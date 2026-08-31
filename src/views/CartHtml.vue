@@ -3,7 +3,7 @@
         <div class="container">
             <div class="cart-wrap">
                 <h2 class="cart-title">我的购物车</h2>
-                <!--表头-->
+                <!-- 表头 -->
                 <div class="cart-thead">
                     <div class="t-check">选择</div>
                     <div class="t-goods">商品</div>
@@ -12,11 +12,11 @@
                     <div class="t-sum">小计</div>
                     <div class="t-del">操作</div>
                 </div>
-                <!--购物车列表-->
-                <div v-if="cartList.length > 0">
-                    <div class="cart-item" v-for="(item, index) in cartList" :key="item.id">
+                <!-- 列表 -->
+                <div v-if="userStore.cartItems.length > 0">
+                    <div class="cart-item" v-for="(item, index) in userStore.cartItems" :key="item.id">
                         <div class="c-check">
-                            <input type="checkbox" v-model="item.checked" @change="saveCart()" />
+                            <input type="checkbox" v-model="item.checked" @change="userStore.persistCart()" />
                         </div>
                         <div class="c-goods">
                             <img :src="item.product.image || 'https://picsum.photos/id/1/80/80'" alt="" />
@@ -28,33 +28,33 @@
                         <div class="c-price">¥{{ item.product.price }}</div>
                         <div class="c-num">
                             <div class="num-box">
-                                <button @click="minusNum(index)">‑</button>
+                                <button @click="handleMinus(index)">‑</button>
                                 <input readonly :value="item.num" />
-                                <button @click="plusNum(index)">+</button>
+                                <button @click="handlePlus(index)">+</button>
                             </div>
                         </div>
                         <div class="c-sum">¥{{ (item.product.price * item.num).toFixed(2) }}</div>
                         <div class="c-del">
-                            <a href="javascript:;" @click="delItem(index)">删除</a>
+                            <a href="javascript:;" @click="handleDel(index)">删除</a>
                         </div>
                     </div>
                 </div>
-                <!--空购物车-->
+                <!-- 空购物车 -->
                 <div v-else class="empty-tip">
                     <p>购物车暂无商品</p>
                     <router-link to="/">去首页选购</router-link>
                 </div>
-                <!--底部结算栏-->
-                <div v-if="cartList.length > 0" class="cart-bottom">
+                <!-- 底部 -->
+                <div v-if="userStore.cartItems.length > 0" class="cart-bottom">
                     <label class="select-all">
-                        <input type="checkbox" v-model="checkAll" />
+                        <input type="checkbox" v-model="userStore.isAllChecked" @change="userStore.persistCart()" />
                         <span>全选</span>
                     </label>
-                    <button class="batch-del" @click="batchDelete">删除选中商品</button>
+                    <button class="batch-del" @click="handleBatchDelete">删除选中商品</button>
                     <div class="total-info">
                         <span
-                            >已选商品 <b>{{ selectedCount }}</b> 件，合计：
-                            <span class="total-money">¥{{ totalMoney.toFixed(2) }}</span>
+                            >已选商品 <b>{{ userStore.selectedCount }}</b> 件，合计：
+                            <span class="total-money">¥{{ userStore.totalMoney.toFixed(2) }}</span>
                         </span>
                         <button class="btn-pay" @click="handleSettle">去结算</button>
                     </div>
@@ -65,84 +65,36 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onActivated } from 'vue'
+import { onMounted, onActivated } from 'vue'
 import { useUserStore } from '../stores/useUser'
-import request from '../api/request'
 
 const userStore = useUserStore()
-const cartList = ref([])
 
-//计算属性
-const selectedCount = computed(() => {
-    return cartList.value.filter((i) => i.checked).reduce((sum, item) => sum + item.num, 0)
-})
-const totalMoney = computed(() => {
-    return cartList.value.filter((i) => i.checked).reduce((sum, item) => sum + item.product.price * item.num, 0)
-})
-//全选
-const checkAll = computed({
-    get() {
-        return cartList.value.length > 0 && cartList.value.every((i) => i.checked)
-    },
-    set(val) {
-        cartList.value.forEach((i) => (i.checked = val))
-        saveCart()
-    },
-})
-
-//加载购物车
-async function loadCart() {
+const handleMinus = async (index) => {
     try {
-        const user = await request(`/users/${userStore.loginUserId}`)
-        cartList.value = user.cart || []
-        // ✅加载购物车时同步更新全局计数
-        await userStore.refreshCartCount()
-    } catch (_err) {
-        alert('读取购物车失败，请确认json‑server运行')
+        await userStore.updateItemNum(index, -1)
+    } catch (e) {
+        alert(e.message)
     }
 }
-
-//保存购物车到后端patch
-async function saveCart() {
-    await request.patch(`/users/${userStore.loginUserId}`, { cart: cartList.value })
-    // ✅关键：保存完购物车，立刻更新全局购物车数量，Header马上响应
-    await userStore.refreshCartCount()
+const handlePlus = async (index) => {
+    await userStore.updateItemNum(index, 1)
 }
-
-//数量减
-async function minusNum(index) {
-    if (cartList.value[index].num <= 1) {
-        alert('数量不能小于1')
-        return
-    }
-    cartList.value[index].num--
-    await saveCart()
-}
-//数量加
-async function plusNum(index) {
-    cartList.value[index].num++
-    await saveCart()
-}
-//单条删除
-async function delItem(index) {
+const handleDel = async (index) => {
     if (!confirm('确定删除该商品？')) return
-    cartList.value.splice(index, 1)
-    await saveCart()
+    await userStore.removeItem(index)
 }
-//批量删除选中
-async function batchDelete() {
-    const selected = cartList.value.filter((i) => i.checked)
-    if (selected.length === 0) {
+const handleBatchDelete = async () => {
+    const checked = userStore.cartItems.filter((i) => i.checked)
+    if (checked.length === 0) {
         alert('请勾选要删除的商品')
         return
     }
-    if (!confirm(`确定删除选中${selected.length}件商品？`)) return
-    cartList.value = cartList.value.filter((i) => !i.checked)
-    await saveCart()
+    if (!confirm(`确定删除选中${checked.length}件商品？`)) return
+    await userStore.removeChecked()
 }
-//结算弹窗
-function handleSettle() {
-    const selected = cartList.value.filter((i) => i.checked)
+const handleSettle = () => {
+    const selected = userStore.cartItems.filter((i) => i.checked)
     if (selected.length === 0) {
         alert('请勾选商品再结算')
         return
@@ -151,18 +103,19 @@ function handleSettle() {
     selected.forEach((item) => {
         tip += `·${item.product.name}【${item.spec}】×${item.num}  ¥${(item.product.price * item.num).toFixed(2)}\n`
     })
-    tip += `\n订单总金额：¥${totalMoney.value.toFixed(2)}`
+    tip += `\n订单总金额：¥${userStore.totalMoney.toFixed(2)}`
     alert(tip + '\n模拟结算，完成跳转订单页')
 }
 
 onMounted(() => {
-    loadCart()
+    userStore.loadCart()
 })
-// 页面被激活时刷新购物车（从商品详情返回购物车）
 onActivated(() => {
-    loadCart()
+    userStore.loadCart()
 })
 </script>
+
+<!-- 样式保持不变，省略 -->
 
 <style scoped>
 .cart-page {

@@ -39,6 +39,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import request from '../api/request'
+import { getUsers, createUser } from '@/api/userApi'
 
 const router = useRouter()
 const loading = ref(false)
@@ -69,26 +70,48 @@ async function handleRegister() {
         return
     }
     loading.value = true
+    // try {
+    //     const userList = await request('/users')
+    //     const existUser = userList.find((u) => u.username === username)
+    //     if (existUser) {
+    //         msg.value = { show: true, type: 'error', text: '用户名已存在' }
+    //         loading.value = false
+    //         return
+    //     }
+    //     const newUser = {
+    //         username,
+    //         password,
+    //         nickname: nickname || username,
+    //         createTime: new Date().toISOString(),
+    //         cart: [],
+    //     }
+    //     await request.post('/users', newUser)
+    //     msg.value = { show: true, type: 'success', text: '注册成功，跳转登录页' }
+    //     setTimeout(() => router.push('/login'), 1200)
+    // } catch (_err) {
+    //     msg.value = { show: true, type: 'error', text: '服务器异常，请确认json‑server已启动' }
+    // } finally {
+    //     loading.value = false
+    // }
     try {
-        const userList = await request('/users')
-        const existUser = userList.find((u) => u.username === username)
-        if (existUser) {
+        const userList = await getUsers()
+        if (userList.find((u) => u.username === form.value.username)) {
             msg.value = { show: true, type: 'error', text: '用户名已存在' }
             loading.value = false
             return
         }
         const newUser = {
-            username,
-            password,
-            nickname: nickname || username,
+            username: form.value.username,
+            password: form.value.password,
+            nickname: form.value.nickname || form.value.username,
             createTime: new Date().toISOString(),
             cart: [],
         }
-        await request.post('/users', newUser)
+        await createUser(newUser)
         msg.value = { show: true, type: 'success', text: '注册成功，跳转登录页' }
         setTimeout(() => router.push('/login'), 1200)
     } catch (_err) {
-        msg.value = { show: true, type: 'error', text: '服务器异常，请确认json‑server已启动' }
+        // 错误已处理
     } finally {
         loading.value = false
     }

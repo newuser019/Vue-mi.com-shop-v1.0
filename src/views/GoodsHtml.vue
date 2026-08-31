@@ -231,43 +231,64 @@ async function loadGoodsDetail() {
 }
 
 //加入购物车【修复版本商品存入购物车缺少顶层price】
+// async function handleAddCart() {
+//     if (userStore.loginStatus !== '1') {
+//         alert('请先登录')
+//         router.push('/login')
+//         return
+//     }
+//     const specText = `${goods.value.versions?.[activeSpecIndex.value]?.name || '标准版'} ${colorList.value[activeColorIndex.value].name}`
+
+//     const user = await request(`/users/${userStore.loginUserId}`)
+//     let cartArr = user.cart || []
+
+//     const existIdx = cartArr.findIndex((item) => item.product.id === goods.value.id && item.spec === specText)
+
+//     let selectVer = null
+//     if (goods.value.versions?.length > 0) {
+//         selectVer = goods.value.versions[activeSpecIndex.value]
+//     }
+
+//     if (existIdx > -1) {
+//         cartArr[existIdx].num += 1
+//     } else {
+//         const productCopy = { ...goods.value }
+//         if (selectVer) {
+//             productCopy.price = selectVer.price
+//             productCopy.originalPrice = selectVer.originalPrice
+//         }
+//         cartArr.push({
+//             id: Date.now(),
+//             product: productCopy,
+//             spec: specText,
+//             num: 1,
+//             checked: true,
+//         })
+//     }
+//     await request.patch(`/users/${userStore.loginUserId}`, { cart: cartArr })
+//     alert('✅已加入购物车')
+//     await userStore.refreshCartCount()
+// }
+
 async function handleAddCart() {
-    if (userStore.loginStatus !== '1') {
-        alert('请先登录')
-        router.push('/login')
-        return
-    }
-    const specText = `${goods.value.versions?.[activeSpecIndex.value]?.name || '标准版'} ${colorList.value[activeColorIndex.value].name}`
-
-    const user = await request(`/users/${userStore.loginUserId}`)
-    let cartArr = user.cart || []
-
-    const existIdx = cartArr.findIndex((item) => item.product.id === goods.value.id && item.spec === specText)
-
-    let selectVer = null
-    if (goods.value.versions?.length > 0) {
-        selectVer = goods.value.versions[activeSpecIndex.value]
-    }
-
-    if (existIdx > -1) {
-        cartArr[existIdx].num += 1
-    } else {
-        const productCopy = { ...goods.value }
-        if (selectVer) {
-            productCopy.price = selectVer.price
-            productCopy.originalPrice = selectVer.originalPrice
+    try {
+        if (userStore.loginStatus !== '1') {
+            alert('请先登录')
+            router.push('/login')
+            return
         }
-        cartArr.push({
-            id: Date.now(),
-            product: productCopy,
-            spec: specText,
-            num: 1,
-            checked: true,
-        })
+        const specText = `${goods.value.versions?.[activeSpecIndex.value]?.name || '标准版'} ${colorList.value[activeColorIndex.value].name}`
+        // 构建商品对象（包含价格信息）
+        const product = { ...goods.value }
+        if (goods.value.versions?.length) {
+            product.price = goods.value.versions[activeSpecIndex.value].price
+            product.originalPrice = goods.value.versions[activeSpecIndex.value].originalPrice
+        }
+        await userStore.addToCart(product, specText, 1)
+        alert('✅已加入购物车')
+    } catch (e) {
+        alert(e.message || '加入购物车失败')
     }
-    await request.patch(`/users/${userStore.loginUserId}`, { cart: cartArr })
-    alert('✅已加入购物车')
-    await userStore.refreshCartCount()
 }
 
 onMounted(() => {

@@ -123,7 +123,7 @@
                         </div>
                         <div class="span16">
                             <ul class="brick-list">
-                                <li class="brick-item" v-for="prod in phoneGoods" :key="prod.id">
+                                <!-- <li class="brick-item" v-for="prod in phoneGoods" :key="prod.id">
                                     <router-link :to="`/goods/${prod.id}`">
                                         <div class="figure-img">
                                             <img :src="prod.image || 'https://picsum.photos/id/1/160/160'" alt="" />
@@ -142,7 +142,8 @@
                                             </del>
                                         </p>
                                     </router-link>
-                                </li>
+                                </li>-->
+                                <BrickGoods v-for="prod in phoneGoods" :key="prod.id" :prod="prod" />
                             </ul>
                         </div>
                     </div>
@@ -170,7 +171,7 @@
                         </div>
                         <div class="span16">
                             <ul class="brick-list">
-                                <li class="brick-item" v-for="prod in wearGoods" :key="prod.id">
+                                <!-- <li class="brick-item" v-for="prod in wearGoods" :key="prod.id">
                                     <router-link :to="`/goods/${prod.id}`">
                                         <div class="figure-img">
                                             <img :src="prod.image || 'https://picsum.photos/id/1/160/160'" alt="" />
@@ -182,7 +183,8 @@
                                             <del v-if="prod.originalPrice > prod.price">¥{{ prod.originalPrice }}</del>
                                         </p>
                                     </router-link>
-                                </li>
+                                </li> -->
+                                <BrickGoods v-for="prod in wearGoods" :key="prod.id" :prod="prod" />
                             </ul>
                         </div>
                     </div>
@@ -210,7 +212,7 @@
                         </div>
                         <div class="span16">
                             <ul class="brick-list">
-                                <li class="brick-item" v-for="prod in pcGoods" :key="prod.id">
+                                <!-- <li class="brick-item" v-for="prod in pcGoods" :key="prod.id">
                                     <router-link :to="`/goods/${prod.id}`">
                                         <div class="figure-img">
                                             <img :src="prod.image || 'https://picsum.photos/id/1/160/160'" alt="" />
@@ -222,7 +224,8 @@
                                             <del v-if="prod.originalPrice > prod.price">¥{{ prod.originalPrice }}</del>
                                         </p>
                                     </router-link>
-                                </li>
+                                </li> -->
+                                <BrickGoods v-for="prod in pcGoods" :key="prod.id" :prod="prod" />
                             </ul>
                         </div>
                     </div>
@@ -250,7 +253,7 @@
                         </div>
                         <div class="span16">
                             <ul class="brick-list">
-                                <li class="brick-item" v-for="prod in accessoryGoods" :key="prod.id">
+                                <!-- <li class="brick-item" v-for="prod in accessoryGoods" :key="prod.id">
                                     <router-link :to="`/goods/${prod.id}`">
                                         <div class="figure-img">
                                             <img :src="prod.image || 'https://picsum.photos/id/1/160/160'" alt="" />
@@ -262,7 +265,8 @@
                                             <del v-if="prod.originalPrice > prod.price">¥{{ prod.originalPrice }}</del>
                                         </p>
                                     </router-link>
-                                </li>
+                                </li> -->
+                                <BrickGoods v-for="prod in accessoryGoods" :key="prod.id" :prod="prod" />
                             </ul>
                         </div>
                     </div>
@@ -290,7 +294,7 @@
                         </div>
                         <div class="span16">
                             <ul class="brick-list">
-                                <li class="brick-item" v-for="prod in homeGoods" :key="prod.id">
+                                <!-- <li class="brick-item" v-for="prod in homeGoods" :key="prod.id">
                                     <router-link :to="`/goods/${prod.id}`">
                                         <div class="figure-img">
                                             <img :src="prod.image || 'https://picsum.photos/id/1/160/160'" alt="" />
@@ -302,7 +306,8 @@
                                             <del v-if="prod.originalPrice > prod.price">¥{{ prod.originalPrice }}</del>
                                         </p>
                                     </router-link>
-                                </li>
+                                </li> -->
+                                <BrickGoods v-for="prod in homeGoods" :key="prod.id" :prod="prod" />
                             </ul>
                         </div>
                     </div>
@@ -330,7 +335,7 @@
                         </div>
                         <div class="span16">
                             <ul class="brick-list">
-                                <li class="brick-item" v-for="prod in clothesGoods" :key="prod.id">
+                                <!-- <li class="brick-item" v-for="prod in clothesGoods" :key="prod.id">
                                     <router-link :to="`/goods/${prod.id}`">
                                         <div class="figure-img">
                                             <img :src="prod.image || 'https://picsum.photos/id/1/160/160'" alt="" />
@@ -342,7 +347,8 @@
                                             <del v-if="prod.originalPrice > prod.price">¥{{ prod.originalPrice }}</del>
                                         </p>
                                     </router-link>
-                                </li>
+                                </li> -->
+                                <BrickGoods v-for="prod in clothesGoods" :key="prod.id" :prod="prod" />
                             </ul>
                         </div>
                     </div>
@@ -355,6 +361,8 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import request from '../api/request'
+import { getProducts } from '@/api/productApi'
+import BrickGoods from '@/components/BrickGoods.vue'
 
 //轮播
 const currentIndex = ref(0)
@@ -382,9 +390,22 @@ const accessoryGoods = ref([])
 const homeGoods = ref([])
 const clothesGoods = ref([])
 
+// async function loadAllGoods() {
+//     try {
+//         const all = await request('/products')
+//         phoneGoods.value = all.filter((i) => i.category === '手机数码')
+//         wearGoods.value = all.filter((i) => i.category === '智能穿戴')
+//         pcGoods.value = all.filter((i) => i.category === '电脑办公')
+//         accessoryGoods.value = all.filter((i) => i.category === '数码配件')
+//         homeGoods.value = all.filter((i) => i.category === '家用电器')
+//         clothesGoods.value = all.filter((i) => i.category === '服饰鞋包')
+//     } catch (_err) {
+//         console.error('加载商品失败，请确认json‑server启动')
+//     }
+// }
 async function loadAllGoods() {
     try {
-        const all = await request('/products')
+        const all = await getProducts()
         phoneGoods.value = all.filter((i) => i.category === '手机数码')
         wearGoods.value = all.filter((i) => i.category === '智能穿戴')
         pcGoods.value = all.filter((i) => i.category === '电脑办公')
@@ -392,10 +413,10 @@ async function loadAllGoods() {
         homeGoods.value = all.filter((i) => i.category === '家用电器')
         clothesGoods.value = all.filter((i) => i.category === '服饰鞋包')
     } catch (_err) {
-        console.error('加载商品失败，请确认json‑server启动')
+        // 错误已由拦截器处理
+        console.error('加载商品失败')
     }
 }
-
 onMounted(() => {
     autoPlay()
     loadAllGoods()
